@@ -1,12 +1,13 @@
-# Bible App - Tamil & English Parallel Translation
+# Bible App - Tamil Bible
 
-A modern web application for reading the Holy Bible with Tamil and English verses displayed in parallel. Built with React and Vite for a fast, responsive experience that can be adapted for mobile apps.
+A modern web application for reading the Holy Bible with the complete Tamil Bible. Built with React and Vite for a fast, responsive experience that can be adapted for mobile apps.
 
 🔗 **Live Demo**: [https://binon.github.io/bible/](https://binon.github.io/bible/)
 
 ## Features
 
-- 📖 **Parallel Translation**: View Tamil and English verses side by side
+- 📖 **Complete Tamil Bible**: all 66 books, every chapter and verse
+- 🔎 **Search**: Tamil full-text search across the whole Bible
 - 📚 **Complete Bible Structure**: All 66 books (Old & New Testament) with proper organization
 - 📱 **Mobile Responsive**: Works seamlessly on phones, tablets, and desktops
 - 🚀 **Fast Performance**: Built with Vite for lightning-fast loading
@@ -15,12 +16,20 @@ A modern web application for reading the Holy Bible with Tamil and English verse
 - 🌐 **Cross-platform Ready**: Foundation for future Android and iOS apps
 - ⚡ **GitHub Pages Deployed**: Automatically deployed on every push to main
 
-## Currently Available Content
+## Content, Source and Licensing
 
-- **Genesis (ஆதியாகமம்)** - Chapter 1 (all 31 verses)
-- **John (யோவான்)** - Chapters 1 & 3 (selected verses)
+- **Text**: Complete Tamil Bible – all 66 books, 1,189 chapters, 31,103 verse entries (Unicode Tamil).
+- **Source**: [FreeBiblesIndia/Tamil_Bible](https://github.com/FreeBiblesIndia/Tamil_Bible) (USFM), converted by `scripts/build-data.mjs`.
+- **License**: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Attribution: "Original work available at http://www.freebiblesindia.in". The converted data in `public/data/tamil/` is distributed under the same license. No API or key is required.
+- Footnotes, headings and cross-references from the source are not included; only verse text is. Where the source combines verses (e.g. `17-18`) the combined label is shown.
 
-All 66 books are available in the navigation with proper chapter counts. Additional content can be easily added by editing the `bibleData.js` file.
+### Architecture
+
+- `public/data/<translation>/<book-id>.json` – one file per book: `{ id, chapters: [[ [verse, text], ... ], ...] }`. Loaded on demand (`src/bibleStore.js`), cached in memory and, in production builds, by a service worker (`public/sw.js`) so previously read books work offline.
+- `src/bibleMetadata.js` – book ids, names and chapter counts.
+- To add a translation: generate `public/data/<id>/*.json` in the same format and register it in `translations` in `src/bibleStore.js`.
+- Regenerate data: `npm run build:data -- /path/to/Tamil_Bible/usfm`.
+- Validate data (66 books, chapter counts, no verse gaps, Tamil text, no markup): `npm test`.
 
 ## Getting Started
 
